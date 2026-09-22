@@ -26,7 +26,7 @@ namespace EvaVr.Player
         {
             Vector2 input = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
             Vector3 move = (transform.forward * input.y + transform.right * input.x) * moveSpeed;
-            _body.MovePosition(_body.position + move * Time.fixedDeltaTime);
+            _body.linearVelocity = move; // not MovePosition: MechMotionController reads velocity deltas as accel
 
             _distanceSinceStep += move.magnitude * Time.fixedDeltaTime;
             if (_distanceSinceStep >= strideLength)

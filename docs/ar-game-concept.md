@@ -1,4 +1,4 @@
-# AR-игра: "MAGI Tabletop Defense"
+# AR-игра «MAGI» (рабочее название концепции — "MAGI Tabletop Defense")
 
 ## Идея
 

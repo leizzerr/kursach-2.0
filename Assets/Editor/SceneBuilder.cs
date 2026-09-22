@@ -1,5 +1,6 @@
 using System.IO;
 using EvaVr.Combat;
+using EvaVr.Core;
 using EvaVr.Haptics;
 using EvaVr.Motion;
 using EvaVr.Player;
@@ -25,8 +26,9 @@ namespace EvaVr.EditorTools
 
             BuildLighting();
             BuildGround();
-            var (mech, motionController, haptics) = BuildMech();
-            BuildAngel();
+            var (mech, motionController, haptics, health) = BuildMech();
+            var angelController = BuildAngel(health);
+            BuildGameManager(angelController, health);
 
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -53,7 +55,7 @@ namespace EvaVr.EditorTools
             ground.transform.localScale = new Vector3(4f, 1f, 4f); // 40x40 units
         }
 
-        private static (GameObject mech, MechMotionController motion, BhapticsFeedback haptics) BuildMech()
+        private static (GameObject mech, MechMotionController motion, BhapticsFeedback haptics, MechHealth health) BuildMech()
         {
             var mech = new GameObject("Mech");
             mech.transform.position = new Vector3(0f, 1f, -8f);
@@ -67,17 +69,19 @@ namespace EvaVr.EditorTools
             var haptics = mech.AddComponent<BhapticsFeedback>();
             var health = mech.AddComponent<MechHealth>();
             var locomotion = mech.AddComponent<MechLocomotion>();
+            var atField = mech.AddComponent<AtFieldController>();
 
             SetPrivateField(motionController, "motionPlatformBehaviour", emulator);
             SetPrivateField(health, "hapticFeedbackBehaviour", haptics);
             SetPrivateField(health, "motionController", motionController);
             SetPrivateField(locomotion, "hapticFeedbackBehaviour", haptics);
             SetPrivateField(locomotion, "motionController", motionController);
+            SetPrivateField(atField, "mechHealth", health);
 
             var cam = BuildCockpitCamera(mech.transform);
             BuildWeapon(cam.transform, haptics, motionController);
 
-            return (mech, motionController, haptics);
+            return (mech, motionController, haptics, health);
         }
 
         private static Transform BuildCockpitCamera(Transform mechTransform)
@@ -112,11 +116,12 @@ namespace EvaVr.EditorTools
             SetPrivateField(weapon, "motionController", motionController);
         }
 
-        private static void BuildAngel()
+        private static AngelController BuildAngel(MechHealth target)
         {
             var angelRoot = new GameObject("Angel_01");
             angelRoot.transform.position = new Vector3(0f, 1.5f, 5f);
             var angelController = angelRoot.AddComponent<AngelController>();
+            SetPrivateField(angelController, "targetBehaviour", target);
 
             var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             body.name = "Body";
@@ -133,6 +138,15 @@ namespace EvaVr.EditorTools
 
             var angelCore = core.AddComponent<AngelCore>();
             SetPrivateField(angelCore, "owner", angelController);
+
+            return angelController;
+        }
+
+        private static void BuildGameManager(AngelController angel, MechHealth health)
+        {
+            var manager = new GameObject("GameManager").AddComponent<GameManager>();
+            SetPrivateField(manager, "angel", angel);
+            SetPrivateField(manager, "mechHealth", health);
         }
 
         private static void SetPrivateField(Object target, string fieldName, Object value)

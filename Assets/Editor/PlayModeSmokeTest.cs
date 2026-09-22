@@ -1,5 +1,7 @@
 using EvaVr.Combat;
+using EvaVr.Core;
 using EvaVr.Motion;
+using EvaVr.Player;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -48,7 +50,7 @@ namespace EvaVr.EditorTools
                 TriggerTestEvents();
             }
 
-            if (elapsed > 1.5f)
+            if (elapsed > 3.5f)
             {
                 EditorApplication.update -= OnUpdate;
                 Finish();
@@ -99,11 +101,16 @@ namespace EvaVr.EditorTools
         {
             var mech = GameObject.Find("Mech");
             var emulator = mech.GetComponent<EditorEmulatorMotionPlatform>();
+            var health = mech.GetComponent<MechHealth>();
             var angel = GameObject.Find("Angel_01").GetComponent<AngelController>();
+            var gameManager = GameObject.Find("GameManager")?.GetComponent<GameManager>();
 
             Debug.Log($"[SmokeTest] Ran {_frameCount} editor frames over {Time.realtimeSinceStartup - _playStartTime:F2}s.");
             Debug.Log($"[SmokeTest] Emulator tilt after kick+decay: pitch={emulator.CurrentPitch:F2} roll={emulator.CurrentRoll:F2}");
             Debug.Log($"[SmokeTest] Angel state after {Time.time:F2}s of play time: {angel.CurrentState}");
+            Debug.Log($"[SmokeTest] Mech health after manual hits + at least one Angel attack: {health.CurrentHealth}");
+            Debug.Log($"[SmokeTest] AtFieldController present: {mech.GetComponent<AtFieldController>() != null}");
+            Debug.Log($"[SmokeTest] GameManager present: {gameManager != null}");
             Debug.Log("[SmokeTest] DONE - no exceptions means the wiring holds.");
         }
     }

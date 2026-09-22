@@ -15,6 +15,8 @@ namespace EvaVr.Combat
         [SerializeField] private float bodyHealth = 500f;
         [SerializeField] private float telegraphDuration = 1.2f;
         [SerializeField] private float cooldownDuration = 2f;
+        [SerializeField] private float attackDamage = 60f;
+        [SerializeField] private MonoBehaviour targetBehaviour; // implements IDamageable; the Mech to hit on attack
 
         public UnityEvent OnAttackTelegraphed;
         public UnityEvent OnAttackLaunched;
@@ -50,6 +52,7 @@ namespace EvaVr.Combat
                     CurrentState = State.Attack;
                     _stateTimer = 0.3f;
                     OnAttackLaunched?.Invoke();
+                    ResolveAttack();
                     break;
                 case State.Attack:
                     CurrentState = State.Cooldown;
@@ -66,6 +69,15 @@ namespace EvaVr.Combat
         {
             CurrentState = State.Dead;
             OnDeath?.Invoke();
+        }
+
+        private void ResolveAttack()
+        {
+            if (targetBehaviour is not IDamageable target) return;
+
+            Vector3 hitPoint = targetBehaviour.transform.position + Vector3.up * 0.5f;
+            Vector3 hitNormal = (targetBehaviour.transform.position - transform.position).normalized;
+            target.TakeDamage(attackDamage, hitPoint, hitNormal);
         }
     }
 }

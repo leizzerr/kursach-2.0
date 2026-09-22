@@ -21,3 +21,6 @@
 sysinfo.txt
 crashlytics-build.properties
 .DS_Store
+*.log
+Assets/_Recovery/
+Assets/_Recovery.meta

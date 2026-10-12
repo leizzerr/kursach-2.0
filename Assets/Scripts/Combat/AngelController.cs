@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using EvaVr.Fx;
 
 namespace EvaVr.Combat
 {
@@ -17,6 +18,7 @@ namespace EvaVr.Combat
         [SerializeField] private float cooldownDuration = 2f;
         [SerializeField] private float attackDamage = 60f;
         [SerializeField] private MonoBehaviour targetBehaviour; // implements IDamageable; the Mech to hit on attack
+        [SerializeField] private AudioSource audioSource;
 
         public UnityEvent OnAttackTelegraphed;
         public UnityEvent OnAttackLaunched;
@@ -68,6 +70,8 @@ namespace EvaVr.Combat
         private void Die()
         {
             CurrentState = State.Dead;
+            CombatFx.SpawnHitFlash(transform.position, Color.yellow, 0.4f);
+            CombatFx.PlayTone(audioSource, 80f, 0.6f);
             OnDeath?.Invoke();
         }
 

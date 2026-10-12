@@ -70,6 +70,7 @@ namespace EvaVr.EditorTools
             var emulator = mech.AddComponent<EditorEmulatorMotionPlatform>();
             var motionController = mech.AddComponent<MechMotionController>();
             var haptics = mech.AddComponent<BhapticsFeedback>();
+            var audioSource = mech.AddComponent<AudioSource>();
             var health = mech.AddComponent<MechHealth>();
             var locomotion = mech.AddComponent<MechLocomotion>();
             var atField = mech.AddComponent<AtFieldController>();
@@ -77,12 +78,13 @@ namespace EvaVr.EditorTools
             SetPrivateField(motionController, "motionPlatformBehaviour", emulator);
             SetPrivateField(health, "hapticFeedbackBehaviour", haptics);
             SetPrivateField(health, "motionController", motionController);
+            SetPrivateField(health, "audioSource", audioSource);
             SetPrivateField(locomotion, "hapticFeedbackBehaviour", haptics);
             SetPrivateField(locomotion, "motionController", motionController);
             SetPrivateField(atField, "mechHealth", health);
 
             var cam = BuildCockpitCamera(mech.transform);
-            BuildWeapon(cam.transform, haptics, motionController);
+            BuildWeapon(cam.transform, haptics, motionController, audioSource);
 
             return (mech, motionController, haptics, health);
         }
@@ -99,7 +101,7 @@ namespace EvaVr.EditorTools
             return camGo.transform;
         }
 
-        private static void BuildWeapon(Transform cameraTransform, BhapticsFeedback haptics, MechMotionController motionController)
+        private static void BuildWeapon(Transform cameraTransform, BhapticsFeedback haptics, MechMotionController motionController, AudioSource audioSource)
         {
             var pivot = new GameObject("WeaponPivot");
             pivot.transform.SetParent(cameraTransform);
@@ -117,6 +119,7 @@ namespace EvaVr.EditorTools
             var weapon = knife.AddComponent<MechWeapon>();
             SetPrivateField(weapon, "hapticFeedbackBehaviour", haptics);
             SetPrivateField(weapon, "motionController", motionController);
+            SetPrivateField(weapon, "audioSource", audioSource);
         }
 
         private static AngelController BuildAngel(MechHealth target)
@@ -124,7 +127,9 @@ namespace EvaVr.EditorTools
             var angelRoot = new GameObject("Angel_01");
             angelRoot.transform.position = new Vector3(0f, 1.5f, 5f);
             var angelController = angelRoot.AddComponent<AngelController>();
+            var angelAudio = angelRoot.AddComponent<AudioSource>();
             SetPrivateField(angelController, "targetBehaviour", target);
+            SetPrivateField(angelController, "audioSource", angelAudio);
 
             var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             body.name = "Body";

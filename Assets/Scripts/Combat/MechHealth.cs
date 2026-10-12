@@ -16,6 +16,7 @@ namespace EvaVr.Combat
 
         public bool AtFieldActive { get; set; }
         public float CurrentHealth { get; private set; }
+        public float MaxHealth => maxHealth;
 
         private IHapticFeedback _haptics;
 

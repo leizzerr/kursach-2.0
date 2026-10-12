@@ -4,9 +4,11 @@ using EvaVr.Core;
 using EvaVr.Haptics;
 using EvaVr.Motion;
 using EvaVr.Player;
+using EvaVr.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace EvaVr.EditorTools
@@ -29,6 +31,7 @@ namespace EvaVr.EditorTools
             var (mech, motionController, haptics, health) = BuildMech();
             var angelController = BuildAngel(health);
             BuildGameManager(angelController, health);
+            BuildHud(health);
 
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -147,6 +150,46 @@ namespace EvaVr.EditorTools
             var manager = new GameObject("GameManager").AddComponent<GameManager>();
             SetPrivateField(manager, "angel", angel);
             SetPrivateField(manager, "mechHealth", health);
+        }
+
+        private static void BuildHud(MechHealth health)
+        {
+            var canvasGo = new GameObject("HUD Canvas");
+            canvasGo.AddComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            canvasGo.AddComponent<CanvasScaler>();
+
+            BuildUiImage(canvasGo.transform, "HealthBarBackground",
+                new Vector2(30f, -30f), new Vector2(300f, 30f), new Color(0f, 0f, 0f, 0.5f));
+
+            var healthFill = BuildUiImage(canvasGo.transform, "HealthBarFill",
+                new Vector2(30f, -30f), new Vector2(300f, 30f), new Color(0.8f, 0.15f, 0.15f));
+            healthFill.type = Image.Type.Filled;
+            healthFill.fillMethod = Image.FillMethod.Horizontal;
+            healthFill.fillAmount = 1f;
+
+            var atFieldIndicator = BuildUiImage(canvasGo.transform, "AtFieldIndicator",
+                new Vector2(30f, -70f), new Vector2(30f, 30f), new Color(0.3f, 0.3f, 0.3f));
+
+            var hud = canvasGo.AddComponent<HudController>();
+            SetPrivateField(hud, "mechHealth", health);
+            SetPrivateField(hud, "healthFill", healthFill);
+            SetPrivateField(hud, "atFieldIndicator", atFieldIndicator);
+        }
+
+        private static Image BuildUiImage(Transform parent, string name, Vector2 anchoredPos, Vector2 size, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = anchoredPos;
+            rect.sizeDelta = size;
+
+            var image = go.AddComponent<Image>();
+            image.color = color;
+            return image;
         }
 
         private static void SetPrivateField(Object target, string fieldName, Object value)

@@ -73,7 +73,13 @@ namespace EvaVr.EditorTools
             finally
             {
                 EditorApplication.isPlaying = false;
-                EditorApplication.Exit(0);
+
+                // Only quit the whole Editor process in a headless/CI run (-batchmode).
+                // Run interactively from the menu, EditorApplication.Exit() would close
+                // the entire Editor instead of just leaving Play mode - that's not a crash,
+                // it's this method doing exactly what it was told to.
+                if (Application.isBatchMode)
+                    EditorApplication.Exit(0);
             }
         }
 

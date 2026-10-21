@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace EvaVr.Combat
 {
-    /// <summary>Child collider on an Angel — the actual one-shot-able weak point (S2 organ analog).</summary>
+    /// <summary>Child collider on an Angel — the actual one-shot-able weak point (its core organ).</summary>
     public class AngelCore : MonoBehaviour, IDamageable
     {
         [SerializeField] private float coreHealth = 80f;

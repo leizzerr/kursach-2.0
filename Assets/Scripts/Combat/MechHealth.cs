@@ -1,4 +1,5 @@
 using UnityEngine;
+using EvaVr.Fx;
 using EvaVr.Haptics;
 using EvaVr.Motion;
 
@@ -13,9 +14,11 @@ namespace EvaVr.Combat
         [SerializeField] private float maxHealth = 300f;
         [SerializeField] private MonoBehaviour hapticFeedbackBehaviour; // implements IHapticFeedback
         [SerializeField] private MechMotionController motionController;
+        [SerializeField] private AudioSource audioSource;
 
         public bool AtFieldActive { get; set; }
         public float CurrentHealth { get; private set; }
+        public float MaxHealth => maxHealth;
 
         private IHapticFeedback _haptics;
 
@@ -37,6 +40,9 @@ namespace EvaVr.Combat
 
             float kick = wasBlocked ? applied * 0.3f : applied;
             motionController?.AddImpactKick(-kick * 0.05f, Random.Range(-1f, 1f) * kick * 0.05f);
+
+            CombatFx.SpawnHitFlash(hitPoint, wasBlocked ? Color.cyan : Color.red, 0.08f);
+            CombatFx.PlayTone(audioSource, wasBlocked ? 500f : 150f, wasBlocked ? 0.08f : 0.2f);
         }
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using EvaVr.Combat;
+using EvaVr.Fx;
 using EvaVr.Haptics;
 using EvaVr.Motion;
 
@@ -17,6 +18,7 @@ namespace EvaVr.Player
         [SerializeField] private float minSwingSpeed = 1.5f;
         [SerializeField] private MonoBehaviour hapticFeedbackBehaviour; // implements IHapticFeedback
         [SerializeField] private MechMotionController motionController;
+        [SerializeField] private AudioSource audioSource;
 
         private Vector3 _lastPosition;
         private float _currentSpeed;
@@ -37,6 +39,9 @@ namespace EvaVr.Player
             target.TakeDamage(damage, transform.position, transform.forward);
             (hapticFeedbackBehaviour as IHapticFeedback)?.Play(HapticEvents.WeaponRecoilHands);
             motionController?.AddImpactKick(-1.5f, 0f);
+
+            CombatFx.SpawnHitFlash(transform.position, Color.white);
+            CombatFx.PlayTone(audioSource, 900f, 0.06f);
         }
     }
 }

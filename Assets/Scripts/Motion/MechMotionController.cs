@@ -29,7 +29,9 @@ namespace EvaVr.Motion
         private void Awake()
         {
             _body = GetComponent<Rigidbody>();
-            _platform = motionPlatformBehaviour as IMotionPlatform;
+            _platform = FuturiftMotionPlatform.Requested
+                ? gameObject.AddComponent<FuturiftMotionPlatform>()
+                : motionPlatformBehaviour as IMotionPlatform;
             if (_platform == null)
                 Debug.LogError($"{name}: assigned motionPlatformBehaviour does not implement IMotionPlatform.");
         }

@@ -6,7 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 805fc383a9f8b4b6e8ac0eb081dfdd95
+  - enabled: 1
     path: Assets/Scenes/TestArena.unity
     guid: 27d64b80a9ed849d5a522a2c5d9daca0
+  - enabled: 1
+    path: Assets/Scenes/TestArenaMechanics.unity
+    guid: 5917105a3104484b8de78f35b402bf1d
+  - enabled: 1
+    path: Assets/Scenes/TestArenaVisuals.unity
+    guid: 29ec771e32664d589f207c8494788e66
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5ccb0c4e632da4045a8b3fe9db5f7e31, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: ef34b460b03814c85a93eb6b90d2d74b, type: 2}

@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a98fd6c2c8b24621887f9c76a5f0ce0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvaVr.Combat.AngelCore
-  coreHealth: 80
+  coreHealth: 360
   owner: {fileID: 1774799632}
 --- !u!23 &94895872
 MeshRenderer:
@@ -407,6 +407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfbf473400beb43c5b9e403715210cc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvaVr.Player.MechWeapon
+  desktopReach: 5
   damage: 40
   minSwingSpeed: 1.5
   hapticFeedbackBehaviour: {fileID: 1043643171}
@@ -536,6 +537,7 @@ GameObject:
   - component: {fileID: 1043643171}
   - component: {fileID: 1043643170}
   - component: {fileID: 1043643169}
+  - component: {fileID: 1043643176}
   m_Layer: 0
   m_Name: Mech
   m_TagString: Untagged
@@ -556,7 +558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvaVr.Player.MechLocomotion
   moveSpeed: 3
-  strideLength: 2
+  strideLength: 2.4
   hapticFeedbackBehaviour: {fileID: 1043643171}
   motionController: {fileID: 1043643172}
 --- !u!114 &1043643170
@@ -641,7 +643,30 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
+--- !u!136 &1043643176
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043643168}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.9
+  m_Height: 2.4
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.34, z: 0}
 --- !u!4 &1043643175
 Transform:
   m_ObjectHideFlags: 0
@@ -784,7 +809,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b94cd1cea2fbc4bd39d3c666b38c3a94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EvaVr.Combat.AngelController
-  bodyHealth: 500
+  attackRange: 6
+  bodyHealth: 1350
   telegraphDuration: 1.2
   cooldownDuration: 2
   OnAttackTelegraphed:
@@ -808,8 +834,8 @@ Transform:
   m_GameObject: {fileID: 1774799631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 4.5, z: 5}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 310078663}
@@ -843,7 +869,7 @@ Transform:
   m_GameObject: {fileID: 1849171702}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0.3}
+  m_LocalPosition: {x: 0, y: 5, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1017,7 +1043,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 1, z: 4}
+  m_LocalScale: {x: 10, y: 1, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

@@ -24,3 +24,6 @@ crashlytics-build.properties
 *.log
 Assets/_Recovery/
 Assets/_Recovery.meta
+
+# Local Windows player
+/[Bb]uild/
